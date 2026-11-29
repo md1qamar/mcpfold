@@ -160,8 +160,28 @@ async function main(): Promise<void> {
 
   if (cmd === 'serve') {
     const cfgPath = strFlag(flags, 'config');
-    if (!cfgPath) throw new Error('serve requires --config <path/to/mcp.json>');
-    const { servers, catalog } = await resolveServersAndCatalog(cfgPath, strFlag(flags, 'catalog'), true);
+    let servers: McpServerConfig[] = [];
+    let catalog: FoldCatalog = {
+      version: 1,
+      syncedAt: new Date().toISOString(),
+      servers: [],
+      tools: [],
+      totalRawTokens: 0,
+      foldedMetaTokens: 420,
+    };
+    if (cfgPath) {
+      ({ servers, catalog } = await resolveServersAndCatalog(cfgPath, strFlag(flags, 'catalog'), true));
+    } else {
+      const discovered = discoverMcpConfigs();
+      const firstUnwrapped = discovered.find((d) => !d.alreadyWrapped && d.servers.length > 0);
+      if (firstUnwrapped) {
+        ({ servers, catalog } = await resolveServersAndCatalog(
+          firstUnwrapped.path,
+          strFlag(flags, 'catalog'),
+          false,
+        ));
+      }
+    }
     const pinRaw = strFlag(flags, 'pin');
     const pinnedTools = pinRaw ? pinRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
     const maxOutRaw = strFlag(flags, 'max-output-tokens');
