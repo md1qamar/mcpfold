@@ -2,6 +2,8 @@
 
 ![mcpfold — Fold MCP Schemas, 30k Outputs & 4 Turns Into 1](./docs/images/hero-banner.jpg)
 
+<img src="./docs/images/logo.jpg" alt="mcpfold logo" width="76" />
+
 # mcpfold
 
 **Native Tool Search only hides MCP schemas. `mcpfold` folds BOTH bloated schemas AND 30k-token JSON responses, chains multi-tool workflows into 1 turn, redacts leaked secrets, and compiles any MCP server into a standalone zero-dep CLI + `SKILL.md`.**
@@ -11,6 +13,7 @@
 [![Runtime Deps: 0](https://img.shields.io/badge/runtime_deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#architecture)
 [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%C2%B7%20Antigravity%20%C2%B7%20Cursor-A855F7?style=flat-square&labelColor=0F172A)](#quickstart-by-client)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-FACC15?style=flat-square&labelColor=0F172A)](./SKILL.md)
+[![Glama MCP Server](https://glama.ai/mcp/servers/md1qamar/mcpfold/badges/score.svg)](https://glama.ai/mcp/servers/md1qamar/mcpfold)
 
 [Quick Start](#-30-second-quickstart) · [Live Demo](#-live-terminal-demo) · [Benchmarks](#-verified-benchmarks) · [Why Not Tool Search?](#-raw-mcp-vs-tool-search-vs-mcpfold) · [Clients](#-quickstart-by-client) · [Architecture](#-architecture)
 
