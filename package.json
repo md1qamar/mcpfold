@@ -1,0 +1,44 @@
+{
+  "name": "mcpfold",
+  "version": "0.1.0",
+  "description": "Compile bloated MCP servers into a tiny CLI + SKILL.md or fold schemas, 30k-token outputs, multi-turn chains, and secret leaks into 1 turn across Claude Code, Antigravity, and Cursor.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcpfold": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "test": "npm run build && npx tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "ai-agents",
+    "agent-skills",
+    "context-optimization",
+    "cli",
+    "typescript"
+  ],
+  "author": "md1qamar",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.8.0"
+  }
+}
