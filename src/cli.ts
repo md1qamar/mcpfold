@@ -119,8 +119,14 @@ async function main(): Promise<void> {
     return;
   }
 
-  const cmd = positional[0];
-  if (!cmd || boolFlag(flags, 'help')) {
+  if (boolFlag(flags, 'help')) {
+    printHelp();
+    return;
+  }
+
+  // When spawned over stdio without arguments (e.g. `mcp-proxy -- node ./dist/cli.js`), default to `serve`.
+  const cmd = positional[0] ?? (!process.stdin.isTTY ? 'serve' : undefined);
+  if (!cmd) {
     printHelp();
     return;
   }

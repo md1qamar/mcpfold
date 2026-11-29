@@ -250,3 +250,47 @@ test('spawned CLI serve handles real stdio JSON-RPC framing and sandboxed pipe_t
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
 });
+
+test('spawned CLI without subcommand over piped stdio defaults to serve (Glama mcp-proxy compatible)', async () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mcpfold-zeroarg-stdio-'));
+  try {
+    const cliPath = path.resolve('dist/cli.js');
+    const child = spawn(process.execPath, [cliPath], {
+      cwd: tempDir,
+      stdio: ['pipe', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
+    const responses: Array<Record<string, unknown>> = [];
+    const rl = readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
+    rl.on('line', (line) => {
+      responses.push(JSON.parse(line) as Record<string, unknown>);
+    });
+
+    const send = (obj: Record<string, unknown>) => child.stdin.write(JSON.stringify(obj) + '\n');
+    send({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'glama-check', version: '1' } },
+    });
+    send({ jsonrpc: '2.0', method: 'notifications/initialized', params: {} });
+    send({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
+
+    const deadline = Date.now() + 8000;
+    while (responses.length < 2 && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    child.stdin.end();
+    rl.close();
+    await new Promise<void>((resolve) => child.on('exit', () => resolve()));
+
+    assert.equal(responses.length, 2);
+    const toolsList = (responses.find((r) => r.id === 2)?.result as { tools: Array<{ name: string }> }).tools;
+    assert.deepEqual(
+      toolsList.map((t) => t.name),
+      ['search_tools', 'inspect_tool', 'call_tool', 'pipe_tools'],
+    );
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
