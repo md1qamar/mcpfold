@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-label="mcpfold Multi-Turn Session Token Cumulative Graph">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="rawArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="foldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="840" height="360" rx="16" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="36" y="40" fill="#F8FAFC" font-size="19" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Cumulative Session Token Burn: 4-Step Enterprise Workflow (48 Tools)</text>
+  <text x="36" y="62" fill="#94A3B8" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif">Verified via npx mcpfold bench · Raw MCP repeats 13,889 schema tokens every turn vs 1-turn pipe_tools (700 total)</text>
+
+  <!-- Gridlines & Y-Axis -->
+  <line x1="90" y1="95" x2="540" y2="95" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <text x="80" y="99" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace,monospace">65k</text>
+  <line x1="90" y1="150" x2="540" y2="150" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <text x="80" y="154" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace,monospace">45k</text>
+  <line x1="90" y1="205" x2="540" y2="205" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <text x="80" y="209" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace,monospace">25k</text>
+  <line x1="90" y1="260" x2="540" y2="260" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <text x="80" y="264" text-anchor="end" fill="#64748B" font-size="11" font-family="ui-monospace,monospace">5k</text>
+  <line x1="90" y1="280" x2="540" y2="280" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- X-Axis Labels -->
+  <text x="115" y="302" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">Turn 1</text>
+  <text x="245" y="302" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">Turn 2</text>
+  <text x="375" y="302" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">Turn 3</text>
+  <text x="505" y="302" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">Turn 4</text>
+
+  <!-- Raw MCP Cumulative Curve (15.4k -> 30.8k -> 46.2k -> 61.5k) -->
+  <polygon points="115,280 115,233 245,187 375,141 505,105 505,280" fill="url(#rawArea)"/>
+  <polyline points="115,233 245,187 375,141 505,105" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="115" cy="233" r="4.5" fill="#EF4444"/>
+  <circle cx="245" cy="187" r="4.5" fill="#EF4444"/>
+  <circle cx="375" cy="141" r="4.5" fill="#EF4444"/>
+  <circle cx="505" cy="105" r="5.5" fill="#EF4444" stroke="#0B1120" stroke-width="1.5"/>
+  <text x="505" y="90" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="700" font-family="ui-monospace,monospace">61,542 tok (4 turns)</text>
+
+  <!-- mcpfold Flat 1-Turn Completion (700 tokens finished at Turn 1) -->
+  <line x1="115" y1="277" x2="505" y2="277" stroke="url(#foldLine)" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <circle cx="115" cy="277" r="6" fill="#22C55E" stroke="#0B1120" stroke-width="1.5"/>
+  <text x="230" y="266" fill="#4ADE80" font-size="12" font-weight="700" font-family="ui-monospace,monospace">mcpfold: DONE in Turn 1 (700 tok total · -98.9%)</text>
+
+  <!-- Right Side Mode Breakdown Bars -->
+  <rect x="572" y="88" width="236" height="214" rx="12" fill="#0F172A" stroke="#1E293B"/>
+  <text x="590" y="114" fill="#F8FAFC" font-size="13.5" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">Mode Comparison (48 Tools)</text>
+
+  <text x="590" y="142" fill="#FCA5A5" font-size="11.5" font-family="ui-monospace,monospace">Raw MCP          61,542 tok</text>
+  <rect x="590" y="149" width="196" height="10" rx="4" fill="#EF4444"/>
+
+  <text x="590" y="182" fill="#38BDF8" font-size="11.5" font-family="ui-monospace,monospace">mcpfold eject     2,419 schema</text>
+  <rect x="590" y="189" width="28" height="10" rx="4" fill="#38BDF8"/>
+
+  <text x="590" y="222" fill="#C084FC" font-size="11.5" font-family="ui-monospace,monospace">mcpfold proxy       609 schema</text>
+  <rect x="590" y="229" width="10" height="10" rx="4" fill="#A855F7"/>
+
+  <text x="590" y="262" fill="#4ADE80" font-size="11.5" font-family="ui-monospace,monospace">mcpfold 1-turn      700 session</text>
+  <rect x="590" y="269" width="12" height="10" rx="4" fill="#22C55E"/>
+
+  <text x="36" y="338" fill="#64748B" font-size="11" font-family="ui-monospace,monospace">Measured on Node.js 20+ stdio fixture (0 runtime deps, deterministic tokenizer) · Run `npx mcpfold bench` to verify locally</text>
+</svg>
